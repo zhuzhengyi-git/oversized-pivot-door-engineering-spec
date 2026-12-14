@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oversized Pivot Door Leaf Weight, Clear Opening &amp; 40 ft HC Container Calculator | Open Spec by Dooream</title>
+  <meta name="description" content="Free open-source engineering calculator for oversized aluminium and steel-core pivot entrance doors: estimate leaf mass, concealed pivot hardware tier (250–800 kg), clear passage width, and 40 ft High Cube container fit." />
+  <link rel="canonical" href="https://dooream.com/pivots/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Oversized Pivot Door Leaf Weight and Container Fit Calculator",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "url": "https://zhuzhengyi-git.github.io/oversized-pivot-door-engineering-spec/",
+    "isBasedOn": "https://dooream.com/pivots/#calculator",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Dooream (Zhejiang Jingyi Door Industry Co., Ltd.)",
+      "url": "https://dooream.com/"
+    }
+  }
+  </script>
+  <style>
+    :root { --bg: #0f1115; --card: #171a21; --border: #2a303c; --text: #eef1f6; --muted: #9aa3b2; --accent: #c8a26a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
+    h1 { font-size: 1.85rem; margin: 0 0 10px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.2rem; margin: 28px 0 12px; color: var(--accent); }
+    p.lead { color: var(--muted); margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 7px; border: 1px solid var(--border); background: #0c0e12; color: var(--text); font-size: 0.98rem; }
+    .metric { background: #11141a; border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+    .metric .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric .v { font-size: 1.3rem; font-weight: 600; margin-top: 4px; color: var(--text); }
+    .ok { color: #7ee787; }
+    .warn { color: #f2cc60; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .foot { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Oversized Pivot Door Leaf Weight, Clear Opening &amp; Container Fit Calculator</h1>
+    <p class="lead">Open architectural specification utility derived from 678 custom exterior entrance door orders fabricated in Wuyi, Zhejiang. Maintained by <a href="https://dooream.com/">Dooream</a> alongside our <a href="https://dooream.com/pivots/#calculator">interactive pivot selector</a> and <a href="https://github.com/zhuzhengyi-git/oversized-pivot-door-engineering-spec">GitHub engineering dataset</a>.</p>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="w">Leaf Width (mm)</label>
+          <input id="w" type="number" value="1800" min="900" max="4000" step="50" />
+        </div>
+        <div>
+          <label for="h">Leaf Height (mm)</label>
+          <input id="h" type="number" value="3200" min="2000" max="8000" step="50" />
+        </div>
+        <div>
+          <label for="inset">Pivot Axis Inset from Jamb (mm)</label>
+          <input id="inset" type="number" value="250" min="100" max="1500" step="10" />
+        </div>
+        <div>
+          <label for="density">Leaf Construction Profile</label>
+          <select id="density">
+            <option value="25" selected>Standard Aluminium Armoured Leaf (~25 kg/m²)</option>
+            <option value="32">Heavy Deep-Carved / Cast Face Leaf (~32 kg/m²)</option>
+            <option value="42">Stone / Sintered Cladding Leaf (~42 kg/m²)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top: 18px;">
+        <div class="metric">
+          <div class="k">Estimated Leaf Mass</div>
+          <div class="v" id="outMass">—</div>
+        </div>
+        <div class="metric">
+          <div class="k">Clear Passage Width (90°)</div>
+          <div class="v" id="outClear">—</div>
+        </div>
+        <div class="metric">
+          <div class="k">Recommended Concealed Pivot Tier</div>
+          <div class="v" id="outTier">—</div>
+        </div>
+        <div class="metric">
+          <div class="k">40 ft HC Container Fit (2,580 mm clear)</div>
+          <div class="v" id="outContainer">—</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Concealed Pivot Hardware Load Reference</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Leaf Mass Range</th><th>Typical Concealed Pivot Hardware</th><th>Floor Preparation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Up to 250 kg</td><td>Standard concealed offset pivot system</td><td>Surface floor plate, minimal recess</td></tr>
+          <tr><td>250 – 500 kg</td><td>FritsJurgens System M+ / System One or Oulang heavy-duty pivot</td><td>Structural slab anchoring; verify floor heating zones</td></tr>
+          <tr><td>500 – 650 kg</td><td>Ryobi AK-35 heavy-duty concealed pivot (project reviewed)</td><td>Reinforced slab pocket and structural header</td></tr>
+          <tr><td>650 – 800 kg</td><td>Ryobi AK-40A or custom-engineered heavy pivot</td><td>Engineer-approved slab and steel lintel detail</td></tr>
+        </tbody>
+      </table>
+      <p style="margin: 12px 0 0; font-size: 0.9rem; color: var(--muted);">
+        Detailed comparisons: <a href="https://dooream.com/guides/fritsjurgens-system-m-plus-vs-system-fx-vs-system-one/">FritsJurgens System M+ vs System FX vs System One</a> ·
+        <a href="https://dooream.com/guides/pivot-door-technical-drawings-cad-details/">Pivot Door Technical Drawings &amp; CAD Checklist</a> ·
+        <a href="https://dooream.com/guides/2026-custom-entrance-door-sizing-and-container-logistics-benchmark/">2026 Custom Sizing &amp; 40 ft Container Benchmark (678 Orders)</a>
+      </p>
+    </div>
+
+    <div class="foot">
+      Open dataset repository: <a href="https://github.com/zhuzhengyi-git/oversized-pivot-door-engineering-spec">github.com/zhuzhengyi-git/oversized-pivot-door-engineering-spec</a><br />
+      Factory engineering desk — <a href="https://dooream.com/">Dooream</a> (Zhejiang Jingyi Door Industry Co., Ltd., Wuyi, Zhejiang) · Email: sales@dooream.com · WhatsApp / Telegram: +86 156 5891 0546 · WeChat: 15658471913
+    </div>
+  </div>
+  <script>
+    function calc() {
+      const w = Math.max(500, parseFloat(document.getElementById('w').value) || 1800);
+      const h = Math.max(1500, parseFloat(document.getElementById('h').value) || 3200);
+      const inset = Math.max(80, parseFloat(document.getElementById('inset').value) || 250);
+      const density = parseFloat(document.getElementById('density').value) || 25;
+      const area = (w / 1000) * (h / 1000);
+      const mass = Math.round(area * density);
+      const leafThickness = 90;
+      const clearPass = Math.max(0, Math.round(w - inset - leafThickness - 12));
+
+      document.getElementById('outMass').textContent = mass + ' kg (' + area.toFixed(2) + ' m²)';
+      document.getElementById('outClear').textContent = clearPass + ' mm';
+
+      let tier = 'Standard concealed pivot (≤250 kg)';
+      if (mass > 650) tier = 'Ryobi AK-40A / bespoke (≤800 kg)';
+      else if (mass > 500) tier = 'Ryobi AK-35 (≤650 kg)';
+      else if (mass > 250) tier = 'FritsJurgens M+ / Oulang (≤500 kg)';
+      document.getElementById('outTier').textContent = tier;
+
+      const minDim = Math.min(w, h) + 220; // frame + export wooden crate allowance
+      const maxDim = Math.max(w, h) + 240;
+      const containerEl = document.getElementById('outContainer');
+      if (minDim <= 2280 && maxDim <= 11800) {
+        containerEl.innerHTML = '<span class="ok">Standard 40 ft HC (laid flat / upright)</span>';
+      } else if (minDim <= 2550 && maxDim <= 11800) {
+        containerEl.innerHTML = '<span class="warn">40 ft HC upright (tight crate clearance)</span>';
+      } else {
+        containerEl.innerHTML = '<span class="warn">Requires Open-Top / Flat-Rack container</span>';
+      }
+    }
+    ['w','h','inset','density'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>
