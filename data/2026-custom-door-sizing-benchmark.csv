@@ -1,0 +1,16 @@
+metric,factory_shop_drawings_n616,overseas_inquiries_n56,unit,notes
+median_height,2650,2515,mm,Exceeds 2100 mm residential standard
+p90_height,3170,5000,mm,Export villa portals skew markedly taller
+max_recorded_height,5880,7672,mm,Requires structural steel head check and crane installation
+share_height_gte_2400mm,73.4,73.2,percent,Standard 3-hinge residential hardware routinely undersized
+share_height_gte_2600mm,57.3,48.2,percent,Crated height (~2820 mm) exceeds 40 ft HC rear door (2597 mm)
+share_height_gte_3000mm,17.9,33.9,percent,One-third of overseas inquiries request 3m+ portals
+share_height_gte_4000mm,0.2,21.4,percent,Over one in five export dimension requests cross 4m
+median_width,1925,1722,mm,45.5 percent of factory orders are >= 2000 mm wide
+p90_width,2960,3000,mm,Double and four-leaf or wide sidelight portals
+median_assembly_area,5.09,,sqm,P90 assembly area is 9.15 sqm; ~50 kg/sqm assembled with frame
+container_tier1_upright_fit,23.1,19.6,percent,Crated W+180 and H+220 fit 2340 x 2597 mm 40 ft HC door upright
+container_tier2_flat_or_tilted,41.3,55.4,percent,Narrower crated axis <= 2340 mm fits dry 40 ft HC laid flat or tilted
+container_tier3_split_or_special,35.6,25.0,percent,Both crated axes > 2340 mm; requires knock-down frame or Open Top/Flat Rack
+smart_lock_share_n547,86.5,,percent,46.8 percent flush-embedded + 24.5 percent surface + 15.2 percent other smart
+mechanical_lock_share_n547,13.5,,percent,Mechanical multipoint steel locks

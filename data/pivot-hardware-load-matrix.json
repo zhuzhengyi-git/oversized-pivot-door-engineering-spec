@@ -1,0 +1,51 @@
+{
+  "source": "https://dooream.com/pivots/#calculator",
+  "benchmark_report": "https://dooream.com/guides/2026-custom-entrance-door-sizing-and-container-logistics-benchmark/",
+  "weight_estimation_kg_per_sqm": {
+    "moving_leaf_estimate": 25,
+    "assembled_unit_with_frame_estimate": 50,
+    "note": "Preliminary estimates for standard aluminium armoured construction; confirm final weight on numbered shop drawings."
+  },
+  "container_40ft_hc_door_mm": {
+    "clear_width_mm": 2340,
+    "clear_height_mm": 2597,
+    "crate_allowance_width_mm": 180,
+    "crate_allowance_height_mm": 220
+  },
+  "pivot_tiers": [
+    {
+      "tier": "Standard Concealed Offset Pivot",
+      "max_leaf_weight_kg": 250,
+      "hydraulic_closing": true,
+      "best_for": "Standard-height residential offset pivot doors up to ~1,800 x 3,200 mm"
+    },
+    {
+      "tier": "FritsJurgens System M+ (Class E / F / G)",
+      "max_leaf_weight_kg": 500,
+      "min_leaf_thickness_mm": 40,
+      "hydraulic_3_valve_control": true,
+      "hold_positions_deg": [0, 90, -90],
+      "best_for": "Weather-sealed luxury residential armoured pivot doors up to 500 kg"
+    },
+    {
+      "tier": "Heavy-Duty Concealed Pivot (500 kg class)",
+      "max_leaf_weight_kg": 500,
+      "hydraulic_closing": true,
+      "best_for": "Heavy architectural leaves within 500 kg ceiling"
+    },
+    {
+      "tier": "Keytex / Ryobi AK-35",
+      "max_leaf_weight_kg": 650,
+      "max_envelope_mm": "3500 x 7000",
+      "min_leaf_thickness_mm": 55,
+      "best_for": "Monumental single-leaf pivot doors 500 to 650 kg"
+    },
+    {
+      "tier": "Keytex / Ryobi AK-40A",
+      "max_leaf_weight_kg": 800,
+      "max_envelope_mm": "4000 x 8000",
+      "min_leaf_thickness_mm": 65,
+      "best_for": "Extra-tall / wide monumental pivot leaves 650 to 800 kg"
+    }
+  ]
+}
